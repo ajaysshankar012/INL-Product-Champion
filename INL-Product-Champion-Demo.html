@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INL Product Champion | The Champion Arena</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;min-height:100vh;font-family:Arial,sans-serif;color:#f8e8bd;background:radial-gradient(ellipse at top,#783047,#260817 75%)}
+.screen{display:none;max-width:1000px;margin:20px auto;text-align:center}
+#home{display:block}
+.panel{background:linear-gradient(145deg,#60253a,#2b1020);border:1px solid #c69a4a;border-radius:20px;padding:25px;box-shadow:0 14px 38px #12030c66}
+.panel.narrow{max-width:500px;margin:35px auto}
+h1,h2{color:#f4d58d}h1{font-size:clamp(25px,4vw,38px);margin:12px 0}
+p{line-height:1.6;color:#e4d0b7}
+input{width:100%;padding:14px;margin:12px 0;border-radius:9px;border:1px solid #c69a4a;background:#2b1020;color:white;font-size:16px}
+button{padding:14px 18px;margin:8px 4px;border:0;border-radius:9px;background:linear-gradient(100deg,#b17b31,#f1d28c);color:#351323;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{min-width:190px}.eyebrow{letter-spacing:2px;font-size:12px;color:#e4b96d;font-weight:bold}
+.crown{font-size:45px}
+.worlds,.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.world,.level{background:linear-gradient(145deg,#60253a,#2b1020);border:1px solid #c69a4a;border-radius:16px;padding:22px;cursor:pointer}
+.world:hover,.level:hover{transform:translateY(-3px);border-color:#f4d58d}
+.world-icon{font-size:42px}.world h3,.level h3{color:#f4d58d;margin:8px 0}
+.world p,.level p{font-size:14px;margin:5px 0}.locked{opacity:.7}
+.progress-wrap{height:9px;background:#180711;border-radius:20px;overflow:hidden;margin:15px 0}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#b17b31,#f4d58d);transition:width .2s}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#f4d58d;font-weight:bold}
+.question{font-size:21px;color:white;margin:24px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answers button{background:#f4d58d;text-align:left;min-height:60px}
+.answers button.correct{background:#5eb58a;color:#10281c}.answers button.wrong{background:#b95b64;color:white}
+#feedback{min-height:28px;font-weight:bold;color:#f4d58d}
+.scorecard{max-width:650px;margin:20px auto}.trophy-icon{font-size:58px}
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.score-box{padding:17px 10px;border:1px solid #9d7546;border-radius:12px;background:#321326}
+.score-box span{display:block;font-size:13px;color:#d9c4ad;margin-bottom:8px}
+.score-box strong{font-size:21px;color:#f4d58d}.note{font-size:12px;color:#cbb49f}
+@media(max-width:550px){body{padding:10px}.worlds,.levels,.answers{grid-template-columns:1fr}.screen{margin:10px auto}.panel{padding:18px}.score-box{padding:13px 6px}}
+</style>
+</head>
+<body>
+<section id="home" class="screen"><div class="panel narrow">
+<div class="crown">♕</div><p class="eyebrow">WELCOME TO</p><h1>THE CHAMPION ARENA</h1><h2>INL PRODUCT CHAMPION</h2>
+<p>Enter the Arena. Complete the Missions. Become the Champion.</p><p>Learn. Play. Compete. Excel.</p>
+<input id="playerName" maxlength="35" placeholder="Enter your player name" autocomplete="off">
+<button class="primary" onclick="enterArena()">START YOUR JOURNEY →</button>
+<p class="note">Prototype for feedback and demonstration.</p></div></section>
+
+<section id="map" class="screen"><div class="panel"><p class="eyebrow">YOUR ADVENTURE BEGINS</p><h1>CHOOSE YOUR WORLD</h1><p id="welcomePlayer"></p>
+<div class="worlds">
+<div class="world" onclick="showScreen('levels')"><div class="world-icon">🏰</div><h3>ACE ADVENTURE</h3><p>Explore product knowledge and master the mission.</p><button>ENTER WORLD →</button></div>
+<div class="world locked" onclick="comingSoon('SAFE Fortress')"><div class="world-icon">🛡️</div><h3>SAFE FORTRESS</h3><p>Build your knowledge. Protect the future.</p><button>COMING SOON</button></div>
+<div class="world locked" onclick="comingSoon('Pension Quest')"><div class="world-icon">🏔️</div><h3>PENSION QUEST</h3><p>Plan ahead and explore retirement planning.</p><button>COMING SOON</button></div>
+<div class="world locked" onclick="comingSoon('GAIN Plus Challenge')"><div class="world-icon">💎</div><h3>GAIN PLUS CHALLENGE</h3><p>Discover opportunities through learning missions.</p><button>COMING SOON</button></div>
+</div><p id="mapMessage"></p></div></section>
+
+<section id="levels" class="screen"><div class="panel"><p class="eyebrow">ACE ADVENTURE</p><h1>SELECT YOUR MISSION</h1><p>Choose a challenge and test your knowledge.</p>
+<div class="levels">
+<div class="level" onclick="startQuiz()"><h3>01 · Knowledge Starter</h3><p>Build your foundation.</p><button>START MISSION</button></div>
+<div class="level" onclick="startQuiz()"><h3>02 · Feature Explorer</h3><p>Explore key concepts.</p><button>START MISSION</button></div>
+<div class="level" onclick="startQuiz()"><h3>03 · Speed Challenge</h3><p>Think quickly and answer.</p><button>START MISSION</button></div>
+<div class="level" onclick="startQuiz()"><h3>04 · Customer Situation</h3><p>Apply your learning.</p><button>START MISSION</button></div>
+<div class="level" onclick="startQuiz()"><h3>05 · Champion Challenge</h3><p>Put your knowledge to the test.</p><button>START MISSION</button></div>
+</div><button onclick="showScreen('map')">← BACK TO GAME MAP</button></div></section>
+
+<section id="quiz" class="screen"><div class="panel">
+<div class="quiz-top"><span id="questionCount">QUESTION 1 / 5</span><span>⏱ <span id="timer">30</span> sec</span><span>⭐ <span id="livePoints">0</span> points</span></div>
+<div class="progress-wrap"><div id="progress"></div></div><p class="eyebrow">ACE ADVENTURE · KNOWLEDGE MISSION</p>
+<div id="question" class="question"></div><div id="answers" class="answers"></div><p id="feedback"></p>
+</div></section>
+
+<section id="results" class="screen"><div class="panel scorecard">
+<div class="trophy-icon">🏆</div><h1>CHALLENGE COMPLETED!</h1><p>Your ACE Adventure Performance</p>
+<h2 id="finalScore">YOUR SCORE: 0</h2><h2 id="stars">☆☆☆</h2>
+<div class="score-grid">
+<div class="score-box"><span>Correct Answers</span><strong id="correctAnswers">0 / 5</strong></div>
+<div class="score-box"><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+<div class="score-box"><span>Points Earned</span><strong id="pointsEarned">0</strong></div>
+<div class="score-box"><span>Achievement</span><strong id="achievement">Learning Explorer</strong></div>
+</div><p id="resultMessage"></p>
+<button class="primary" onclick="startQuiz()">PLAY AGAIN ↻</button>
+<button class="primary" onclick="showScreen('levels')">BACK TO ACE ADVENTURE</button>
+<button class="primary" onclick="showScreen('map')">RETURN TO GAME MAP</button>
+</div></section>
+
+<script>
+const questions=[
+{q:"What is the primary purpose of life insurance?",a:["To provide financial protection to loved ones","To guarantee a promotion","To avoid all financial risks","To replace regular savings"],c:0,ex:"Life insurance is designed to provide financial protection to the people who depend on the life assured."},
+{q:"Why is it useful to start financial planning early?",a:["It removes the need to review goals","It gives more time to plan towards long-term goals","It guarantees market returns","It means no protection is needed"],c:1,ex:"Starting early can give a person more time to work towards long-term financial goals."},
+{q:"What should an advisor understand before suggesting a solution?",a:["Only the customer's age","Only the premium amount","The customer's needs, goals and suitability","What another customer selected"],c:2,ex:"Understanding the customer's needs, goals and suitability is important for responsible guidance."},
+{q:"Which is a good practice when explaining a product?",a:["Promise a guaranteed outcome","Skip important conditions","Use unclear technical language","Explain relevant features, terms and conditions clearly"],c:3,ex:"Clear and accurate communication helps customers make informed decisions."},
+{q:"Why should a customer's financial plan be reviewed over time?",a:["Needs and life goals may change","A plan never needs attention","Reviews guarantee returns","Reviews remove all uncertainty"],c:0,ex:"Life stages, priorities and circumstances can change, so reviewing a plan can be useful."}
+];
+let current=0,points=0,time=30,clock=null,answered=false,correctCount=0,player="";
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.style.display="none");document.getElementById(id).style.display="block"}
+function enterArena(){let n=document.getElementById("playerName").value.trim();if(!n){alert("Please enter your player name to begin.");return}player=n;document.getElementById("welcomePlayer").textContent="Welcome, "+player+"! Your champion journey starts here.";showScreen("map")}
+function comingSoon(w){document.getElementById("mapMessage").textContent=w+" is coming soon in this prototype. Start with ACE Adventure!"}
+function startQuiz(){clearInterval(clock);current=0;points=0;correctCount=0;showScreen("quiz");loadQuestion()}
+function loadQuestion(){
+ answered=false;time=30;let q=questions[current];
+ document.getElementById("questionCount").textContent="QUESTION "+(current+1)+" / "+questions.length;
+ document.getElementById("timer").textContent=time;document.getElementById("livePoints").textContent=points;
+ document.getElementById("progress").style.width=(current/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";
+ let holder=document.getElementById("answers");holder.innerHTML="";
+ q.a.forEach((a,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>chooseAnswer(i,b);holder.appendChild(b)});
+ clearInterval(clock);clock=setInterval(()=>{time--;document.getElementById("timer").textContent=time;if(time<=0&&!answered){clearInterval(clock);answered=true;document.getElementById("feedback").textContent="Time's up! "+q.ex;document.querySelectorAll("#answers button").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});setTimeout(nextQuestion,1800)}},1000)
+}
+function chooseAnswer(i,b){if(answered)return;answered=true;clearInterval(clock);let q=questions[current],buttons=document.querySelectorAll("#answers button");buttons.forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add("correct")});
+if(i===q.c){correctCount++;let earned=100+time*2;points+=earned;b.classList.add("correct");document.getElementById("feedback").textContent="Correct! +"+earned+" points. "+q.ex}
+else{b.classList.add("wrong");document.getElementById("feedback").textContent="Not quite. "+q.ex}
+document.getElementById("livePoints").textContent=points;setTimeout(nextQuestion,1800)}
+function nextQuestion(){current++;if(current<questions.length)loadQuestion();else finishQuiz()}
+function finishQuiz(){
+clearInterval(clock);showScreen("results");let total=questions.length,accuracy=Math.round(correctCount/total*100);
+document.getElementById("finalScore").textContent="YOUR SCORE: "+points;
+document.getElementById("stars").textContent=correctCount===total?"⭐⭐⭐":correctCount>=3?"⭐⭐":correctCount>=1?"⭐":"☆☆☆";
+document.getElementById("correctAnswers").textContent=correctCount+" / "+total;document.getElementById("accuracy").textContent=accuracy+"%";document.getElementById("pointsEarned").textContent=points;
+let badge=correctCount===total?"ACE Champion":correctCount>=3?"Rising Champion":correctCount>=1?"Brave Challenger":"Learning Explorer";
+document.getElementById("achievement").textContent=badge;
+let msg=correctCount===total?"Excellent, "+player+"! Perfect performance. You are an ACE Champion!":correctCount>=3?"Good effort, "+player+"! You are making progress. Keep learning and improving!":correctCount>=1?"Nice attempt, "+player+"! Review the explanations and try again.":"Don't give up, "+player+"! Review the answers and try again.";
+document.getElementById("resultMessage").textContent=msg
+}
+</script>
+</body>
+</html>
